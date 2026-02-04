@@ -5,15 +5,19 @@ const app = express();
 const users = [
   { id: 1, name: "Arjun", role: "student" },
   { id: 2, name: "Priyesha", role: "mentor" },
-  { id: 3, name: "Bhavy", role: "Student" },
-  { id: 4, name: "Manav", role: "Student" }
+  {id : 3 , name:"Parth" , role : "student"}
 ];
 
 app.get("/", (req, res) => {
-  res.send("Hey Parth Karetiya");
+  res.send("My name is Bhavy");
 });
 
-app.get("/users", (req, res) => {
+app.get("/users" , (req,res)=>{
+  res.status(200).json(users);
+});
+
+app.get("/users/test/:users_id", (req, res) => {
+    console.log("this is req:",req);
   res.status(200).json(users);
 });
 
